@@ -1,0 +1,3 @@
+import React from"react";import{Composition}from"remotion";import{TextReelVideo,type VideoProps}from"./Video";
+const defaults:VideoProps={participants:[{id:"a",name:"Alex",side:"left",color:"#263b55"},{id:"b",name:"Jamie",side:"right",color:"#1769cf"}],messages:[{id:"1",senderId:"a",text:"I have a serious question.",delay:1},{id:"2",senderId:"b",text:"Here we go again.",delay:1}],background:"gradient",brightness:65,spacing:12,textScale:1};
+export const RemotionRoot:React.FC=()=> <><Composition id="TextReelVideo" component={TextReelVideo} width={1080} height={1920} fps={30} durationInFrames={600} defaultProps={defaults}/></>;
