@@ -14,7 +14,7 @@ Create a project, run `supabase/schema.sql` in SQL Editor, enable email/password
 Set `AI_API_KEY`, optionally `AI_BASE_URL` and `AI_MODEL`. The route calls an OpenAI-compatible chat completions API. Without a key, manual editing works normally.
 
 ## Video rendering
-The export endpoint deliberately remains disabled. Production MP4 rendering needs a compatible Node worker with Chromium and FFmpeg. Use Remotion's renderer on a dedicated worker or Remotion Lambda, queue jobs, and store completed MP4s in private object storage. Do not enable the endpoint until that worker is implemented and tested.
+The repository includes a Remotion composition and a Node render endpoint. It renders H.264 MP4 with Remotion/FFmpeg and deducts a credit using the Supabase transactional RPC after a successful render. The route is disabled by default. Enable it only on a Node host with Chromium/FFmpeg support and sufficient request duration (a dedicated worker is recommended). Uploaded local background clips are preview-only in this first version; the built-in original backgrounds are rendered.
 
 ## Billing
 Planned tiers: Starter £1 / 95 generations, Creator £5 / 450, Pro £10 / 1,250. Payments are not enabled. Stripe is recommended over Shopify for a software subscription and one-off credit packs. Add verified webhooks and server-side reconciliation before accepting payments. A parent/guardian must help with provider accounts and business/legal steps that require an adult.
