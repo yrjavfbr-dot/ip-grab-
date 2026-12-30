@@ -5,7 +5,7 @@ create table if not exists public.projects(id uuid primary key default gen_rando
 create table if not exists public.credit_ledger(id uuid primary key default gen_random_uuid(),user_id uuid not null references auth.users(id) on delete cascade,delta integer not null,reason text not null,external_reference text unique,created_at timestamptz not null default now());
 alter table public.profiles enable row level security;alter table public.projects enable row level security;alter table public.credit_ledger enable row level security;
 create policy "profile owner read" on public.profiles for select using(auth.uid()=id);
-create policy "profile owner update" on public.profiles for update using(auth.uid()=id) with check(auth.uid()=id);
+-- Profile credit and plan fields are intentionally not client-writable. Use a verified server webhook/service role for plan changes.
 create policy "project owner all" on public.projects for all using(auth.uid()=user_id) with check(auth.uid()=user_id);
 create policy "ledger owner read" on public.credit_ledger for select using(auth.uid()=user_id);
 create or replace function public.spend_video_credit(p_user_id uuid) returns boolean language plpgsql security definer set search_path=public as $$
